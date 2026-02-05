@@ -31,9 +31,7 @@ const startServer = async () => {
       try {
         const snapshot = await getMetricsSnapshot();
         io.emit('metrics:update', snapshot);
-      } catch (error) {
-        // ignore transient errors
-      }
+      } catch (error) {}
     }, 5000);
 
     server.listen(PORT, () => {
