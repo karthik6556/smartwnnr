@@ -1,0 +1,50 @@
+﻿<div class="shell">
+  <aside class="sidebar" [class.open]="navOpen()">
+    <div class="brand">
+      <div class="logo">SW</div>
+      <div>
+        <h2>SmartWNNR</h2>
+        <span>Admin Console</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a
+        *ngFor="let item of navItems"
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        (click)="navOpen.set(false)"
+      >
+        <span class="icon">{{ item.icon }}</span>
+        <span>{{ item.label }}</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <p>Live status</p>
+      <div class="status-pill">Operational</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="nav-toggle" (click)="toggleNav()">Menu</button>
+      <div class="search">
+        <span>Search</span>
+        <input placeholder="Find reports, users, content" />
+      </div>
+      <div class="user">
+        <div class="avatar">{{ auth.user?.name?.charAt(0) || 'A' }}</div>
+        <div class="meta">
+          <strong>{{ auth.user?.name || 'Admin User' }}</strong>
+          <span>{{ auth.user?.role || 'admin' }}</span>
+        </div>
+        <button class="logout" (click)="logout()">Log out</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

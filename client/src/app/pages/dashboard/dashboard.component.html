@@ -1,0 +1,103 @@
+﻿<div class="dashboard">
+  <section class="hero">
+    <div>
+      <h1>Analytics Overview</h1>
+      <p>Real-time performance, adoption, and revenue signals.</p>
+      <p class="error" *ngIf="error">{{ error }}</p>
+    </div>
+    <div class="status">
+      <span class="live" [class.on]="live"></span>
+      <div>
+        <strong>{{ live ? 'Live feed connected' : demoMode ? 'Demo mode' : 'Last sync' }}</strong>
+        <small>{{ lastUpdated || 'Awaiting metrics...' }}</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="kpi-grid" *ngIf="metrics?.summary as summary">
+    <div class="kpi-card" style="--delay: 0s">
+      <h3>Active Users</h3>
+      <p>{{ summary.activeUsers }}</p>
+      <span>Currently active sessions</span>
+    </div>
+    <div class="kpi-card" style="--delay: 0.05s">
+      <h3>Total Users</h3>
+      <p>{{ summary.totalUsers }}</p>
+      <span>All registered accounts</span>
+    </div>
+    <div class="kpi-card" style="--delay: 0.1s">
+      <h3>Total Revenue</h3>
+      <p>$ {{ summary.totalRevenue }}</p>
+      <span>Paid orders in last 14 days</span>
+    </div>
+    <div class="kpi-card" style="--delay: 0.15s">
+      <h3>Avg Order Value</h3>
+      <p>$ {{ summary.avgOrderValue }}</p>
+      <span>Rolling 14-day average</span>
+    </div>
+    <div class="kpi-card" style="--delay: 0.2s">
+      <h3>Conversion Rate</h3>
+      <p>{{ summary.conversionRate }}%</p>
+      <span>Active vs total users</span>
+    </div>
+    <div class="kpi-card" style="--delay: 0.25s">
+      <h3>Total Content</h3>
+      <p>{{ summary.totalContent }}</p>
+      <span>Published, drafts, archives</span>
+    </div>
+  </section>
+
+  <section class="chart-grid" *ngIf="metrics">
+    <div class="chart-card">
+      <header>
+        <div>
+          <h2>Adoption Trend</h2>
+          <p>Active users vs sign-ups (14 days)</p>
+        </div>
+      </header>
+      <div class="chart-body">
+        <canvas baseChart [data]="lineChartData" [options]="lineChartOptions" chartType="line"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <header>
+        <div>
+          <h2>Sales Pulse</h2>
+          <p>Paid revenue by day</p>
+        </div>
+      </header>
+      <div class="chart-body">
+        <canvas baseChart [data]="barChartData" [options]="barChartOptions" chartType="bar"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-grid" *ngIf="metrics">
+    <div class="content-card">
+      <h2>Top Content</h2>
+      <ul>
+        <li *ngFor="let item of metrics.topContent">
+          <div>
+            <strong>{{ item.title }}</strong>
+            <span>{{ item.status | titlecase }}</span>
+          </div>
+          <span class="views">{{ item.views }} views</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="content-card highlight">
+      <h2>Admin Focus</h2>
+      <p>
+        Use this dashboard to prioritize retention campaigns, flag high-risk accounts, and
+        coordinate weekly CRM updates.
+      </p>
+      <div class="pill-row">
+        <span>SSO ready</span>
+        <span>Role-based access</span>
+        <span>Audit friendly</span>
+      </div>
+    </div>
+  </section>
+</div>

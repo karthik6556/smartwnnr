@@ -1,0 +1,46 @@
+﻿<div class="users-page">
+  <header class="page-head">
+    <div>
+      <h1>User Management</h1>
+      <p>Manage roles, access, and account status across the platform.</p>
+      <p class="error" *ngIf="error">{{ error }}</p>
+      <p class="demo" *ngIf="demoMode && !error">Showing demo users until the API responds.</p>
+    </div>
+    <div class="actions">
+      <input [(ngModel)]="filter" placeholder="Search users" />
+      <button (click)="loadUsers()" [disabled]="loading">Refresh</button>
+    </div>
+  </header>
+
+  <div class="table-card">
+    <div class="table-head">
+      <span>Name</span>
+      <span>Email</span>
+      <span>Role</span>
+      <span>Status</span>
+      <span>Last Login</span>
+    </div>
+
+    <div class="table-row" *ngFor="let user of filteredUsers">
+      <div class="name">
+        <div class="avatar">{{ (user.name || user.email || 'U').charAt(0) }}</div>
+        <div>
+          <strong>{{ user.name || 'Unnamed user' }}</strong>
+          <small>{{ user.createdAt ? (user.createdAt | date: 'mediumDate') : '—' }}</small>
+        </div>
+      </div>
+      <span>{{ user.email || '—' }}</span>
+      <select [(ngModel)]="user.role" (change)="updateUser(user, 'role', user.role)">
+        <option *ngFor="let role of roles" [value]="role">{{ role }}</option>
+      </select>
+      <select [(ngModel)]="user.status" (change)="updateUser(user, 'status', user.status)">
+        <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
+      </select>
+      <span>{{ user.lastLogin ? (user.lastLogin | date: 'short') : '—' }}</span>
+    </div>
+
+    <p class="empty" *ngIf="!loading && filteredUsers.length === 0">
+      No users to display.
+    </p>
+  </div>
+</div>

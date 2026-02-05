@@ -1,0 +1,59 @@
+﻿<div class="content-page">
+  <header class="page-head">
+    <div>
+      <h1>Content Controls</h1>
+      <p>Publish and manage reporting assets across teams.</p>
+      <p class="error" *ngIf="error">{{ error }}</p>
+    </div>
+    <button (click)="loadContent()" [disabled]="loading">Refresh</button>
+  </header>
+
+  <section class="composer">
+    <h2>Create new asset</h2>
+    <div class="composer-grid">
+      <label>
+        Title
+        <input [(ngModel)]="draft.title" placeholder="Weekly Revenue Brief" />
+      </label>
+      <label>
+        Category
+        <input [(ngModel)]="draft.category" placeholder="Reporting" />
+      </label>
+      <label>
+        Status
+        <select [(ngModel)]="draft.status">
+          <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
+        </select>
+      </label>
+    </div>
+    <label>
+      Summary
+      <textarea [(ngModel)]="draft.summary" rows="3" placeholder="Short summary for admins..."></textarea>
+    </label>
+    <button class="primary" (click)="createContent()">Add content</button>
+  </section>
+
+  <section class="content-list">
+    <h2>Active assets</h2>
+    <div class="content-card" *ngFor="let item of content">
+      <div>
+        <strong>{{ item.title || 'Untitled' }}</strong>
+        <p>{{ item.summary || '—' }}</p>
+        <div class="meta">
+          <span>{{ item.category || 'General' }}</span>
+          <span>{{ item.views || 0 }} views</span>
+        </div>
+      </div>
+      <div class="controls">
+        <select [(ngModel)]="item.status" (change)="updateContent(item, item.status)">
+          <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
+        </select>
+        <button class="ghost" (click)="deleteContent(item)">Remove</button>
+      </div>
+    </div>
+
+    <p class="empty" *ngIf="!loading && content.length === 0">
+      No content available.
+    </p>
+  </section>
+</div>

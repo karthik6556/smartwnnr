@@ -1,0 +1,55 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Spline+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --ink: #0f1b24;
+  --muted: #5c6b76;
+  --surface: #fffdf9;
+  --surface-alt: #f4efe6;
+  --accent: #ff6f3c;
+  --accent-2: #2ec4b6;
+  --accent-3: #ffb74d;
+  --border: rgba(15, 27, 36, 0.12);
+  --shadow: 0 24px 40px rgba(15, 27, 36, 0.12);
+  --shadow-soft: 0 12px 24px rgba(15, 27, 36, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Spline Sans', system-ui, sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at top left, #fff4e6, #f4f6f9 40%, #e9f0f7 100%);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255, 111, 60, 0.12), rgba(46, 196, 182, 0.08));
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: -1;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+code {
+  font-family: 'Space Grotesk', monospace;
+}
