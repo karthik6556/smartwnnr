@@ -79,3 +79,6 @@ cmd /c npm run dev
 ## Notes
 - The server seeds sample users, content, and orders on first run.
 - Update `client/src/app/config.ts` if your API runs on another host or port.
+
+- ## issues
+content in the content page can be seen when the button "add content " is pressed 
